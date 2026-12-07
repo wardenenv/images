@@ -9,6 +9,9 @@ RUN dnf update -y \
     && dnf clean all \
     && rm -rf /var/cache/dnf
 
+# The DEFAULT policy pins classical TLS groups, which keeps OpenSSL 3.5 from offering X25519MLKEM768
+RUN update-crypto-policies --set DEFAULT:PQ
+
 RUN set -eux \
     && dnf install -y epel-release \
     && dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm \
