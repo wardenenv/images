@@ -33,6 +33,14 @@ commandTests:
     args: ["--version"]
     expectedOutput:
       - "(?m)^Composer version 2\\.2\\.[0-9]+ "
+  - name: "Crypto Policy Enables Post-Quantum Key Exchange"
+    command: "update-crypto-policies"
+    args: ["--show"]
+    expectedOutput: ["(?m)^DEFAULT:PQ$"]
+  - name: "OpenSSL Offers X25519MLKEM768 First"
+    command: "grep"
+    args: ["^Groups = ", "/etc/crypto-policies/back-ends/opensslcnf.config"]
+    expectedOutput: ["^Groups = \\*\\?X25519MLKEM768:"]
 
 fileExistenceTests:
   - name: "PHP Binary Exists"
